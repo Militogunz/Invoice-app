@@ -1,7 +1,22 @@
-import NextAuth from "next-auth"
+import { MongoDBAdapter } from "@auth/mongodb-adapter"
+import NextAuth, { DefaultSession } from "next-auth"
 import Credentials from "next-auth/providers/credentials"
+import client from "./mongodb-client"
+
+
+declare module "next-auth" {
+  interface Session {
+    user : {
+      firstName : string;
+      secondName : string;
+      currency : string;
+    } & DefaultSession['user']
+  }
+}
+
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+adapter: MongoDBAdapter(client),
   providers: [
     Credentials({
       name: "credentials",

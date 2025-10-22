@@ -1,3 +1,5 @@
+import { UnprotectedPage } from "@/components/CheckAuth";
+
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
     return (
         <main className="flex items-center justify-center min-h-dvh h-dvh overflow-auto relative p-4">
@@ -6,6 +8,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
            <div className="z-10 relative">
                {children}
            </div>
+           <UnprotectedPage/>
         </main>
     )
 }
