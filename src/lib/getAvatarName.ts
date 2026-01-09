@@ -1,4 +1,5 @@
 export default function getAvatarName(firstName : string, lastName : string | null){
+  
   if(!firstName){
     return null
   }

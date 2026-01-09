@@ -1,4 +1,4 @@
-
+"use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,7 +12,7 @@ import { useForm } from "react-hook-form";
 import z from "zod";
 import React from "react";
 
-type UserEditProfileProps = {
+type UserEditProfile = {
     
     firstName: string | undefined;
     lastName: string | undefined;
@@ -28,12 +28,14 @@ export default  function UserEditProfile({
    currency,
 
     }:
-     UserEditProfileProps)   {
+     UserEditProfile)   {
 
     const { register, handleSubmit, formState: { errors } } = useForm<z.infer<typeof onboardingSchema>>({
         resolver: zodResolver(onboardingSchema),
         defaultValues: {
-            currency: "Frs"
+            currency: currency,
+            firstName: firstName,
+            lastName: lastName,
         },
     });
     const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -47,7 +49,9 @@ export default  function UserEditProfile({
             })
             const responseData = await response.json()
 
-            if (response.status === 200) {
+            if (response.status === 200)
+                router.refresh()
+                {
                 router.push("/dashboard")
             }
 
@@ -57,6 +61,7 @@ export default  function UserEditProfile({
             setIsLoading(false)
         }
     }
+    return(
     <form className="grid gap-4" onSubmit={handleSubmit(onSubmit)}>
         <div className="grid gap-4">
             <Label>First Name</Label>
@@ -89,6 +94,17 @@ export default  function UserEditProfile({
                 )
             }
         </div>
+         <div className="grid gap-2">
+            <Label>Email</Label>
+            <Input
+                placeholder="denningmith@gmail.com"
+                type="email"
+                value={email ?? " "}
+                required
+               disabled={true}
+            />
+           
+        </div>
         <div className="grid gap-2">
             <Label> Select Currency</Label>
 
@@ -111,18 +127,19 @@ export default  function UserEditProfile({
                 </SelectContent>
             </Select>
         </div>
+        
         <Button onClick={() => router.push('/dashboard')}
             disabled={isLoading} >
             {
-                isLoading ? "Please wait.." : "Finish onboarding"
+                isLoading ? "Please wait.." : "Update Profile"
             }
 
         </Button>
     </form>
+    );
 
 
 
 
-
-
+        
 }

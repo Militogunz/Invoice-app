@@ -2,21 +2,21 @@
 import Logo from "@/components/logo";
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { cn } from "@/lib/utils";
-import { BookAIcon, LayoutDashboardIcon } from "lucide-react";
+import { BookAIcon, LayoutDashboardIcon, PlusIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { use } from "react";
 
 
 
-export default function DashboardSidebar( {children} : { children : React.ReactNode }) {
+export default function DashboardSidebar({ children }: { children: React.ReactNode }) {
     const pathname = usePathname()
     return (
         <Sidebar>
             <SidebarHeader className="p-2">
                 <Logo />
             </SidebarHeader>
-            <SidebarContent p-4>
+            <SidebarContent className="p-4">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton asChild>
@@ -34,7 +34,14 @@ export default function DashboardSidebar( {children} : { children : React.ReactN
                                 <span>Invoice</span>
                             </Link>
                         </SidebarMenuButton>
-
+                    </SidebarMenuItem>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton asChild>
+                            <Link href={"/invoices/new"} className={cn(pathname === "/invoices/new" && "bg-white-400")}>
+                                <PlusIcon />
+                                <span>Create Invoice</span>
+                            </Link>
+                        </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
             </SidebarContent>
@@ -44,7 +51,7 @@ export default function DashboardSidebar( {children} : { children : React.ReactN
                     <SidebarMenuItem>
                         <SidebarMenuButton asChild>
                             <Link href={"/settings"}
-                             className={cn(pathname === "/settings" && "bg-white-400")}>
+                                className={cn(pathname === "/settings" && "bg-white-400")}>
                                 <BookAIcon />
                                 <span>Settings</span>
                             </Link>
@@ -52,8 +59,8 @@ export default function DashboardSidebar( {children} : { children : React.ReactN
                     </SidebarMenuItem>
                 </SidebarMenu>
 
-              { children}
-              
+                {children}
+
             </SidebarFooter>
         </Sidebar>
     )

@@ -3,6 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { SessionProvider } from "next-auth/react";
 import "./globals.css";
 import { Head } from "next/document";
+import toast, { Toaster } from 'react-hot-toast';
+import { ThemeProvider } from "@/components/theme-provider"
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,10 +22,10 @@ export const metadata: Metadata = {
   description: "Generate professional invoices with ease",
   icons: {
     icon: [
-    { url: "public/images.jpg", type: "image/jpg" },
-    { url: "public/images-dark.jpg", media: "(prefers-color-scheme: dark)" },
-  ],
-  apple: "/apple-touch-icon.png",
+      { url: "public/images.jpg", type: "image/jpg" },
+      { url: "public/images-dark.jpg", media: "(prefers-color-scheme: dark)" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -32,13 +35,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      
+    <html lang="en" suppressHydrationWarning>
+
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <SessionProvider>
-          {children}
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {children}
+            <Toaster
+              position="bottom-right"
+            />
+          </ThemeProvider>
         </SessionProvider>
       </body>
     </html>

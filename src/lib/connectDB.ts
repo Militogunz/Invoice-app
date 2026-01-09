@@ -1,30 +1,34 @@
 import mongoose from "mongoose";
 import { buffer } from "stream/consumers";
 
-const  MONGODB_URI = process.env.MONGODB_URI!
-if (!MONGODB_URI) {
-  throw new Error('MONGODB_URI is missing in .env file')
-}
+const MONGODB_URI = process.env.MONGODB_URI;
 
 let cached = global.mongoose
 
-if(!cached){
-    cached = global.mongoose = { conn : null , promise : null }
+if (!cached) {
+    cached = global.mongoose = { conn: null, promise: null }
 }
 
 //connect db function
- export async function connectDB() {
-    if(!cached.conn){
+export async function connectDB() {
+    if (cached.conn) {
         return cached.conn
     }
 
+    if (!MONGODB_URI) {
+        console.error('MONGODB_URI is missing');
+        throw new Error('MONGODB_URI is missing in .env file');
+    }
+
     //promise is not available
-    if(!cached.promise){
+    if (!cached.promise) {
         const options = {
-            bufferComands : false,
-            maxPoolSize : 10
+            bufferCommands: false,
+            maxPoolSize: 10
         }
-        cached.promise = mongoose.connect(MONGODB_URI).then(mongoose => mongoose.Connection)
+        cached.promise = mongoose.connect(MONGODB_URI, options).then((mongoose) => {
+            return mongoose.connection
+        })
     }
 
     //promise is available
@@ -32,6 +36,7 @@ if(!cached){
         cached.conn = await cached.promise
     } catch (error) {
         cached.promise = null
-        process.exit(1)
+        console.error("MongoDB connection error:", error);
+        throw error;
     }
 }

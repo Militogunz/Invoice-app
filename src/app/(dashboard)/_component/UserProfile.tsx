@@ -6,7 +6,7 @@ import UserEditProfile from "./UserEditProfile";
 
 
 export default async function UserProfile() {
-    const session = await auth()
+    const session = await auth();
     return (
         <Dialog>
             <DialogTrigger className="w-full text-left px-2 py-1 cursor-pointer hover:bg-muted-foreground/7">

@@ -27,6 +27,27 @@ export const currencyOption = {
   TND: 'د.ت',         // Tunisian Dinar – Tunisia 🇹🇳
   AED: 'د.إ',         // UAE Dirham – United Arab Emirates 🇦🇪
   USD_LIB: 'US$',    // Liberia (uses US dollar) 🇱🇷
-
-
 };
+
+export type CurrencyCode = 'USD' | 'XAF' | 'EUR';
+
+export const EXCHANGE_RATES: Record<CurrencyCode, number> = {
+  USD: 1,
+  XAF: 600,
+  EUR: 0.92,
+};
+
+export function formatCurrency(amount: number, currency: CurrencyCode = 'USD') {
+  if (currency === 'XAF') {
+    return new Intl.NumberFormat('fr-FR', {
+      style: 'currency',
+      currency: 'XAF',
+      minimumFractionDigits: 0,
+    }).format(amount).replace('XAF', 'FCFA');
+  }
+
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: currency,
+  }).format(amount);
+}

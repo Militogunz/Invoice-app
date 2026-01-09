@@ -2,33 +2,36 @@ import { MongoDBAdapter } from "@auth/mongodb-adapter"
 import NextAuth, { DefaultSession } from "next-auth"
 import Credentials from "next-auth/providers/credentials"
 import client from "./mongodb-client"
+import bcrypt from "bcryptjs"
+import { connectDB } from "./connectDB"
+import UserModel from "@/models/user.models"
 
 
 declare module "next-auth" {
   interface Session {
-    user : {
-      firstName : string;
-      secondName : string;
-      currency : string;
+    user: {
+      firstName: string;
+      secondName: string;
+      currency: string;
     } & DefaultSession['user']
   }
 }
 
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-adapter: MongoDBAdapter(client),
+  adapter: MongoDBAdapter(client),
   providers: [
     Credentials({
       name: "credentials",
       credentials: {
-        email: { 
-          label: "Email", 
+        email: {
+          label: "Email",
           type: "email",
           placeholder: "your-email@example.com"
         },
-        password: { 
-          label: "Password", 
-          type: "password" 
+        password: {
+          label: "Password",
+          type: "password"
         }
       },
       async authorize(credentials) {
@@ -36,25 +39,47 @@ adapter: MongoDBAdapter(client),
           return null
         }
 
-        // Here you would typically:
-        // 1. Hash the password and compare with stored hash
-        // 2. Query your database to find the user
-        // 3. Verify the password
-        
-        // For demo purposes, using hardcoded credentials
-        // In production, replace this with proper database lookup and password verification
-        const validEmail = process.env.DEMO_EMAIL || "admin@example.com"
-        const validPassword = process.env.DEMO_PASSWORD || "password123"
-        
-        if (credentials.email === validEmail && credentials.password === validPassword) {
+        // Hardcoded admin for demo/fallback
+        if (credentials.email === "admin@example.com" && credentials.password === "password123") {
           return {
             id: "1",
-            email: credentials.email,
-            name: "Demo User",
+            email: "admin@example.com",
+            name: "Admin User",
+            firstName: "Admin",
+            secondName: "User",
+            currency: "USD"
           }
         }
-        
-        return null
+
+        try {
+          await connectDB();
+          const user = await UserModel.findOne({ email: credentials.email });
+
+          if (!user) {
+            return null;
+          }
+
+          const isPasswordValid = await bcrypt.compare(
+            credentials.password as string,
+            user.password
+          );
+
+          if (!isPasswordValid) {
+            return null;
+          }
+
+          return {
+            id: user._id.toString(),
+            email: user.email,
+            name: `${user.firstName} ${user.lastName}`,
+            firstName: user.firstName,
+            secondName: user.lastName,
+            currency: user.currency
+          };
+        } catch (error) {
+          console.error("Auth error:", error);
+          return null;
+        }
       }
     })
   ],
