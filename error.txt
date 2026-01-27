@@ -1,0 +1,17 @@
+C:\Users\My PC\Desktop\generate-invoice\src\lib\connectDB.ts:6
+  throw new Error('MONGODB_URI is missing in .env file')
+        ^
+
+Error: MONGODB_URI is missing in .env file
+    at mongoose (C:\Users\My PC\Desktop\generate-invoice\src\lib\connectDB.ts:6:9)
+    at Object.<anonymous> (C:\Users\My PC\Desktop\generate-invoice\src\lib\connectDB.ts:16:24)
+    at Module._compile (node:internal/modules/cjs/loader:1761:14)
+    at Object.transformer (C:\Users\My PC\AppData\Local\npm-cache\_npx\fd45a72a545557e9\node_modules\tsx\dist\register-D46fvsV_.cjs:3:1104)
+    at Module.load (node:internal/modules/cjs/loader:1481:32)
+    at Module._load (node:internal/modules/cjs/loader:1300:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.require (node:internal/modules/cjs/loader:1504:12)
+    at require (node:internal/modules/helpers:152:16)
+
+Node.js v24.11.1
