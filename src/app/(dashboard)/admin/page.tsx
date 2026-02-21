@@ -10,9 +10,13 @@ import Link from "next/link";
 
 export default function AdminPage() {
   const [activeTab, setActiveTab] = useState("users");
-  const [users, setUsers] = useState<any[]>([]);
-  const [invoices, setInvoices] = useState<any[]>([]);
-  const [books, setBooks] = useState<any[]>([]);
+  interface User { _id: string; firstName?: string; lastName?: string; email?: string; createdAt?: string }
+  interface InvoiceSummary { _id: string; invoice_no?: string; to?: { name?: string }; invoice_date?: string; status?: string; currency?: string; total?: number }
+  interface BookItem { _id: string; image?: string; title?: string; author?: string; price?: number; category?: string }
+
+  const [users, setUsers] = useState<User[]>([]);
+  const [invoices, setInvoices] = useState<InvoiceSummary[]>([]);
+  const [books, setBooks] = useState<BookItem[]>([]);
   const [loading, setLoading] = useState(false);
 
   // Invoice Filter State
@@ -126,7 +130,7 @@ export default function AdminPage() {
                               {user.firstName} {user.lastName}
                             </td>
                             <td className="px-4 py-3">{user.email}</td>
-                            <td className="px-4 py-3">{new Date(user.createdAt).toLocaleDateString()}</td>
+                            <td className="px-4 py-3">{user.createdAt ? new Date(user.createdAt).toLocaleDateString() : ""}</td>
                             <td className="px-4 py-3 text-right">
                               <Button
                                 variant="destructive"
@@ -189,7 +193,7 @@ export default function AdminPage() {
                           <tr key={invoice._id} className="border-b hover:bg-muted/50 transition-colors">
                             <td className="px-4 py-3 font-medium">{invoice.invoice_no}</td>
                             <td className="px-4 py-3">{invoice.to?.name || "Unknown"}</td>
-                            <td className="px-4 py-3">{new Date(invoice.invoice_date).toLocaleDateString()}</td>
+                            <td className="px-4 py-3">{invoice.invoice_date ? new Date(invoice.invoice_date).toLocaleDateString() : ""}</td>
                             <td className="px-4 py-3">
                               <span className={`px-2 py-1 rounded-full text-xs font-semibold 
                                 ${invoice.status === 'PAID' ? 'bg-green-100 text-green-800' :

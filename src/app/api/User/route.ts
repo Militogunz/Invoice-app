@@ -29,11 +29,13 @@ return NextResponse.json({
     // data : userDetails  optional
 })
 
-    }catch(error : any){
-        return NextResponse.json({
-         message : error || error.message || "Something went wrong"
-       })
-    }
+        } catch (error: unknown) {
+                console.error("Error updating user details:", error)
+                const message = (error instanceof Error) ? error.message : String(error)
+                return NextResponse.json({
+                 message : message || "Something went wrong"
+             })
+        }
 
 
 

@@ -39,7 +39,7 @@ export async function POST(req: Request) {
       { message: "User created successfully", userId: newUser._id },
       { status: 201 }
     );
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({ error: error.errors[0].message }, { status: 400 });
     }

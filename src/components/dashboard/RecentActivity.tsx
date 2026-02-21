@@ -3,8 +3,16 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { formatCurrency } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 
+interface RecentInvoiceSummary {
+  _id: string
+  to?: { name?: string }
+  invoice_no?: string
+  total?: number
+  status?: string
+}
+
 interface RecentActivityProps {
-  recentInvoices: any[];
+  recentInvoices: RecentInvoiceSummary[];
 }
 
 export function RecentActivity({ recentInvoices }: RecentActivityProps) {
@@ -34,7 +42,7 @@ export function RecentActivity({ recentInvoices }: RecentActivityProps) {
                 </div>
                 <div className="ml-auto font-medium">
                   <div className="flex flex-col items-end gap-1">
-                    <span>{formatCurrency(invoice.total)}</span>
+                    <span>{formatCurrency(invoice.total ?? 0)}</span>
                     <Badge variant={invoice.status === 'PAID' ? 'default' : invoice.status === 'PENDING' ? 'secondary' : 'destructive'}
                       className="text-[10px] px-1 py-0 h-5">
                       {invoice.status}

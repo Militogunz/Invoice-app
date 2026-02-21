@@ -3,9 +3,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, PieChart, Pie, Cell, Legend } from "recharts";
 
+interface MonthlyRevenuePoint { name: string; total?: number }
+interface StatusBreakdownPoint { [key: string]: unknown; name: string; value: number }
+
 interface DashboardChartsProps {
-  monthlyRevenue: any[];
-  statusBreakdown: any[];
+  monthlyRevenue: MonthlyRevenuePoint[];
+  statusBreakdown: StatusBreakdownPoint[];
 }
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];

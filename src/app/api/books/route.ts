@@ -7,8 +7,9 @@ export async function GET() {
     await connectDB();
     const books = await BookModel.find({}).sort({ createdAt: -1 });
     return NextResponse.json(books);
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error fetching books:", error);
-    return NextResponse.json({ error: "Failed to fetch books", details: error.message }, { status: 500 });
+    const details = (error instanceof Error) ? error.message : String(error)
+    return NextResponse.json({ error: "Failed to fetch books", details }, { status: 500 });
   }
 }

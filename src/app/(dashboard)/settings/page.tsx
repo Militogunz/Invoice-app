@@ -95,7 +95,7 @@ export default function Settingspage() {
         fetchData();
     }, [])
 
-    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>, data: any) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>, data: Record<string, unknown>) => {
         e.preventDefault()
         try {
             setIsLoading(true)

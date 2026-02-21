@@ -1,7 +1,8 @@
 import { format } from "date-fns"
+import { Invoice, InvoiceItem } from "./types"
 
 interface InvoiceTemplateProps {
-  invoice: any
+  invoice: Invoice
 }
 
 export function MinimalistTemplate({ invoice }: InvoiceTemplateProps) {
@@ -55,7 +56,7 @@ export function MinimalistTemplate({ invoice }: InvoiceTemplateProps) {
             </tr>
           </thead>
           <tbody>
-            {invoice.items.map((item: any, index: number) => (
+            {invoice.items.map((item: InvoiceItem, index: number) => (
               <tr key={index} className="border-b border-gray-100">
                 <td className="py-4">{item.item_name}</td>
                 <td className="py-4 text-center text-gray-400">{item.quantity}</td>

@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/connectDB";
 import UserModel from "@/models/user.models";
 
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(req: Request, { params }: { params: { id: string } | Promise<{ id: string }> }) {
   try {
     await connectDB();
-    const { id } = params;
+    const resolvedParams = (params instanceof Promise) ? await params : params;
+    const { id } = resolvedParams;
     const user = await UserModel.findByIdAndDelete(id);
 
     if (!user) {

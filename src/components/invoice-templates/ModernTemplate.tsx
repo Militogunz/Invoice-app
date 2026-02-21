@@ -1,7 +1,8 @@
 import { format } from "date-fns"
+import { Invoice, InvoiceItem } from "./types"
 
 interface InvoiceTemplateProps {
-  invoice: any
+  invoice: Invoice
 }
 
 export function ModernTemplate({ invoice }: InvoiceTemplateProps) {
@@ -65,7 +66,7 @@ export function ModernTemplate({ invoice }: InvoiceTemplateProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-50">
-              {invoice.items.map((item: any, index: number) => (
+              {invoice.items.map((item: InvoiceItem, index: number) => (
                 <tr key={index}>
                   <td className="py-4 px-6 font-medium text-slate-800">{item.item_name}</td>
                   <td className="py-4 px-6 text-center text-slate-500">{item.quantity}</td>

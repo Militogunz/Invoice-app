@@ -48,6 +48,8 @@ interface Invoice {
   items: InvoiceItem[]
   sub_total: number
   total: number
+  tax_percentage: number
+  discount: number
 
   // Wholesale Fields
   payment_method?: string

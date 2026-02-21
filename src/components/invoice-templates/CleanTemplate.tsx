@@ -1,8 +1,9 @@
 import { format } from "date-fns"
 import { Badge } from "@/components/ui/badge"
+import { Invoice, InvoiceItem } from "./types"
 
 interface InvoiceTemplateProps {
-  invoice: any
+  invoice: Invoice
 }
 
 export function CleanTemplate({ invoice }: InvoiceTemplateProps) {
@@ -81,7 +82,7 @@ export function CleanTemplate({ invoice }: InvoiceTemplateProps) {
             </tr>
           </thead>
           <tbody className="text-gray-900 divide-y divide-gray-100">
-            {invoice.items.map((item: any, index: number) => (
+            {invoice.items.map((item: InvoiceItem, index: number) => (
               <tr key={index}>
                 <td className="py-4 font-medium">{item.item_name}</td>
                 <td className="py-4 text-center">{item.quantity}</td>

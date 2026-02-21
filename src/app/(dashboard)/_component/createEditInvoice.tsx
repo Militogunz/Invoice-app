@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation"
 
 type InvoiceFormValues = z.infer<typeof InvoiceSchemaZod>
 
-export default function CreateEditInvoice() {
+export default function CreateEditInvoice({ user }: { user?: { name?: string | null; email?: string | null } | undefined }) {
     const router = useRouter()
     const [isLoading, setIsLoading] = useState<boolean>(false)
     const [isFetchingSettings, setIsFetchingSettings] = useState(true)
@@ -90,6 +90,11 @@ export default function CreateEditInvoice() {
             }
         }
         fetchSettings()
+        // If a server session user was provided, prefill 'from' fields
+        if (user) {
+            if (user.name) setValue("from.name", user.name)
+            if (user.email) setValue("from.email", user.email)
+        }
     }, [setValue])
 
     // Calculate totals whenever items, tax, discount or delivery cost change

@@ -25,4 +25,6 @@ export async function getCurrentSession() {
  * Type definitions for better TypeScript support
  */
 export type AuthSession = Awaited<ReturnType<typeof auth>>
-export type AuthUser = NonNullable<AuthSession>['user']
+// `auth` may return different middleware/session shapes depending on setup.
+// Use a conservative/unknown type here to avoid build-time type incompatibilities.
+export type AuthUser = unknown

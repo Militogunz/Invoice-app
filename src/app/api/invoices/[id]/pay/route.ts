@@ -3,7 +3,7 @@ import { connectDB } from "@/lib/connectDB";
 import InvoiceModel from "@/models/invoice.models";
 import { auth } from "@/lib/auth";
 
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, { params }: { params: { id: string } | Promise<{ id: string }> }) {
   try {
     const session = await auth();
     if (!session?.user) {
@@ -11,7 +11,8 @@ export async function POST(req: Request, { params }: { params: { id: string } })
     }
 
     await connectDB();
-    const invoice = await InvoiceModel.findById(params.id);
+    const resolvedParams = (params instanceof Promise) ? await params : params;
+    const invoice = await InvoiceModel.findById(resolvedParams.id);
 
     if (!invoice) {
       return NextResponse.json({ error: "Invoice not found" }, { status: 404 });

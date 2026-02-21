@@ -1,7 +1,8 @@
 import { format } from "date-fns"
+import { Invoice, InvoiceItem } from "./types"
 
 interface InvoiceTemplateProps {
-  invoice: any
+  invoice: Invoice
 }
 
 export function CreativeTemplate({ invoice }: InvoiceTemplateProps) {
@@ -76,7 +77,7 @@ export function CreativeTemplate({ invoice }: InvoiceTemplateProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
-              {invoice.items.map((item: any, index: number) => (
+              {invoice.items.map((item: InvoiceItem, index: number) => (
                 <tr key={index} className="hover:bg-purple-50/30 transition-colors">
                   <td className="py-5 px-8 font-medium text-gray-800">{item.item_name}</td>
                   <td className="py-5 px-8 text-center font-bold text-purple-600 bg-purple-50/50 rounded-lg">{item.quantity}</td>

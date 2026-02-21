@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SessionProvider } from "next-auth/react";
 import "./globals.css";
-import { Head } from "next/document";
 import toast, { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from "@/components/theme-provider"
 

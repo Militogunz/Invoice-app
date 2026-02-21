@@ -7,7 +7,25 @@ import { RecentActivity } from "@/components/dashboard/RecentActivity"
 import { QuickActions } from "@/components/dashboard/QuickActions"
 
 export default function DashboardPage() {
-  const [stats, setStats] = useState<any>(null)
+  interface DashboardStats {
+    summary: {
+      totalInvoices: number
+      totalRevenue: number
+      paidInvoices: number
+      unpaidInvoices: number
+      unpaidAmount: number
+      overdueinvoices: number
+      thisMonthEarnings: number
+      totalClients: number
+    }
+    charts: {
+      monthlyRevenue: { name: string; total: number }[]
+      statusBreakdown: { name: string; value: number }[]
+    }
+    recentActivity: Array<{ _id: string; invoice_no?: string; to?: { name?: string }; total?: number; status?: string }>
+  }
+
+  const [stats, setStats] = useState<DashboardStats | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {

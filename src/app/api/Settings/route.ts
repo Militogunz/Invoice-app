@@ -52,12 +52,9 @@ export async function POST(request: NextRequest) {
         })
 
 
-    } catch (error: any) {
-        return NextResponse.json({
-            message: error || error.message || "Something went wrong"
-        }, {
-            status: 500
-        })
+    } catch (error: unknown) {
+        console.error("Error updating settings:", error)
+        return NextResponse.json({ error: "Failed to update settings" }, { status: 500 })
     }
 
 }
@@ -82,7 +79,8 @@ export async function GET(request: NextRequest) {
             message: "Success",
             data: fetData
         })
-    } catch (error: any) {
-        message: error || error?.message || "Something went wrong"
+    } catch (error: unknown) {
+        console.error("Error fetching settings:", error)
+        return NextResponse.json({ error: "Failed to fetch settings" }, { status: 500 })
     }
 }
