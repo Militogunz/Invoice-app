@@ -61,4 +61,6 @@ export const InvoiceSchemaZod = Z.object({
     delivery_driver: z.string().optional(),
     delivery_notes: z.string().optional(),
 
+    design_template: z.enum(["clean", "professional", "creative", "minimalist", "modern"]).default("clean"),
+
 });

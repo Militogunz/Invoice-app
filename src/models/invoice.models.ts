@@ -54,6 +54,13 @@ export interface IInvoice {
     delivery_driver?: string;
     delivery_notes?: string;
 
+    design_template?: string; // "clean" | "professional" | "creative" | "minimalist" | "modern"
+    logo?: string;
+    signature?: {
+        name: string;
+        image: string;
+    };
+
     createdAt?: Date;
     updatedAt?: Date;
 
@@ -129,7 +136,18 @@ const InvoiceSchema = new mongoose.Schema<IInvoice>({
     },
     delivery_cost: { type: Number, default: 0 },
     delivery_driver: { type: String, default: null },
-    delivery_notes: { type: String, default: null }
+    delivery_notes: { type: String, default: null },
+
+    design_template: {
+        type: String,
+        enum: ["clean", "professional", "creative", "minimalist", "modern"],
+        default: "clean"
+    },
+    logo: { type: String, default: null },
+    signature: {
+        name: { type: String, default: null },
+        image: { type: String, default: null }
+    }
 
 }, {
     timestamps: true

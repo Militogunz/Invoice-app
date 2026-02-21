@@ -51,7 +51,8 @@ export default function CreateEditInvoice() {
             delivery_status: "PENDING",
             delivery_cost: 0,
             delivery_driver: "",
-            delivery_notes: ""
+            delivery_notes: "",
+            design_template: "clean"
         }
     })
 
@@ -252,6 +253,31 @@ export default function CreateEditInvoice() {
                                 <Button type="button" variant="outline" size="sm" onClick={() => append({ item_name: "", quantity: 1, price: 0, total: 0 })}>
                                     <Plus className="h-4 w-4 mr-2" /> Add Item
                                 </Button>
+                            </div>
+                        </div>
+
+
+                        {/* Design Template Selection */}
+                        <div className="pt-6 border-t mt-6">
+                            <h3 className="font-semibold text-lg mb-4">Invoice Design</h3>
+                            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                                {["clean", "professional", "creative", "minimalist", "modern"].map((template) => (
+                                    <div key={template} className="relative">
+                                        <input
+                                            type="radio"
+                                            value={template}
+                                            {...register("design_template")}
+                                            id={`template-${template}`}
+                                            className="peer sr-only"
+                                        />
+                                        <label
+                                            htmlFor={`template-${template}`}
+                                            className="block p-4 bg-white border-2 border-slate-200 rounded-lg cursor-pointer hover:border-slate-300 peer-checked:border-primary peer-checked:bg-primary/5 transition-all text-center capitalize"
+                                        >
+                                            <span className="font-medium text-sm">{template}</span>
+                                        </label>
+                                    </div>
+                                ))}
                             </div>
                         </div>
 

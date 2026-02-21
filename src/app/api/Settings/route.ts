@@ -80,7 +80,7 @@ export async function GET(request: NextRequest) {
 
         return NextResponse.json({
             message: "Success",
-            data: Date
+            data: fetData
         })
     } catch (error: any) {
         message: error || error?.message || "Something went wrong"

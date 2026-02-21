@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import Spline from '@splinetool/react-spline/next';
+// import Spline from '@splinetool/react-spline/next';
 
 export default async function Home() {
   const session = await auth()
@@ -16,10 +16,7 @@ export default async function Home() {
     <div className="relative min-h-screen overflow-hidden bg-black selection:bg-indigo-500 selection:text-white">
       {/* 3D Background */}
       <div className="absolute inset-0 z-0">
-        <Spline
-          scene="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"
-          className="w-full h-full"
-        />
+        <div className="w-full h-full bg-gradient-to-br from-indigo-900/20 to-black" />
       </div>
 
       {/* Content Overlay */}

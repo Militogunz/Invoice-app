@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/connectDB";
 import InvoiceModel from "@/models/invoice.models";
+import SettingModel from "@/models/Settings.model";
 import { auth } from "@/lib/auth"; // Assuming auth helper is available
 import { nanoid } from "nanoid";
+import mongoose from "mongoose";
 
 export async function POST(req: Request) {
   try {
@@ -15,18 +17,21 @@ export async function POST(req: Request) {
       items, sub_total, total, from, to, invoice_date, due_date, currency,
       notes, tax_percentage, discount, status, invoice_no,
       payment_method, delivery_status, delivery_cost, delivery_driver, delivery_notes,
-      invoice_category
+      invoice_category, design_template
     } = await req.json();
 
     await connectDB();
 
-    // Default 'from' details (University) if not provided
+    // Fetch user settings
+    const userSettings = await SettingModel.findOne({ userId: session.user.id });
+
+    // Default 'from' details (from Settings or Fallback)
     const defaultFrom = {
-      name: "University Bookstore",
-      email: "store@university.edu",
-      address1: "123 Campus Dr",
-      address2: "Building A",
-      address3: "City, State 12345"
+      name: userSettings?.businessName || "University Bookstore",
+      email: userSettings?.businessEmail || "store@university.edu",
+      address1: userSettings?.businessAddress || "123 Campus Dr",
+      address2: "",
+      address3: ""
     };
 
     // Default 'to' details (User) if not provided
@@ -42,7 +47,7 @@ export async function POST(req: Request) {
       invoice_no: invoice_no || `INV-${nanoid(6).toUpperCase()}`,
       invoice_date: invoice_date ? new Date(invoice_date) : new Date(),
       due_date: due_date ? new Date(due_date) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-      currency: currency || session.user.currency || "XAF",
+      currency: currency || userSettings?.currency || session.user.currency || "XAF",
       status: status || "PENDING",
       invoice_category: invoice_category || "RETAIL",
 
@@ -61,7 +66,12 @@ export async function POST(req: Request) {
       delivery_status: delivery_status || "PENDING",
       delivery_cost: delivery_cost || 0,
       delivery_driver: delivery_driver || null,
-      delivery_notes: delivery_notes || null
+      delivery_notes: delivery_notes || null,
+      design_template: design_template || "clean",
+
+      // Settings Data
+      logo: userSettings?.invoiceLogo || null,
+      signature: userSettings?.signature || null
     });
 
     return NextResponse.json(invoice, { status: 201 });
